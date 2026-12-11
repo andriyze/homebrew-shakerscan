@@ -3,8 +3,8 @@
 class Shakerscan < Formula
   desc "MCP adapter and Hunt CLI for a ShakerScan instance"
   homepage "https://shakerscan.com"
-  url "https://files.pythonhosted.org/packages/eb/74/ad2930719bd818fda72ae53560866ca53eac1f016bf5afd34839816ed274/shakerscan-0.20.1.tar.gz"
-  sha256 "334d9cff5d5ece892f7992e91491ce0282512a9dc14248a419960608da77833e"
+  url "https://files.pythonhosted.org/packages/b8/40/7c3c98b4719fa2092f659c3ac93387252526bb99224ebd4cd815a0cc342e/shakerscan-0.20.2.tar.gz"
+  sha256 "b61f2e3dd675dad0aa83c6a333c79c1015a5822df9144aea82a6751558075623"
   license "AGPL-3.0-only"
 
   depends_on "python@3.13"
@@ -34,7 +34,7 @@ class Shakerscan < Formula
   end
 
   test do
-    assert_match "shakerscan client 0.20.1", shell_output("#{bin}/shakerscan version")
+    assert_match "shakerscan client 0.20.2", shell_output("#{bin}/shakerscan version")
     assert_match "usage: shakerscan mcp", shell_output("#{bin}/shakerscan mcp --help")
   end
 end
