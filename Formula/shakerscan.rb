@@ -5,8 +5,8 @@ class Shakerscan < Formula
 
   desc "MCP adapter and Hunt CLI for a ShakerScan instance"
   homepage "https://shakerscan.com"
-  url "https://files.pythonhosted.org/packages/1a/7c/afc089c3a65409f9b3eb394e85975d8df983106d87db8da677f2f8875841/shakerscan-0.24.1.tar.gz"
-  sha256 "8c2d2b5a5aea25ac8f0ac29d421b1fe6abb84f5fc7025382d26afc94ffd14de1"
+  url "https://files.pythonhosted.org/packages/c2/4b/6b7d15df99bd97f41df49f2c012de5f61985b62c451f22551b32a57227f3/shakerscan-0.24.2.tar.gz"
+  sha256 "dc99501f12f90a0d3cfb118d1a0e29e326579515f4c8781595bffb4636deb10e"
   license "AGPL-3.0-only"
 
   depends_on "python@3.13"
@@ -77,24 +77,11 @@ class Shakerscan < Formula
     SH
   end
 
-  def caveats
-    <<~EOS
-      The first recording downloads Chromium to your Playwright cache.
-
-      This install cannot use a USB security key (python-fido2 is not in the formula), so it
-      cannot answer a touch. Where an Enterprise gateway requires a security key touch for
-      decisions from terminals, install the client with pipx or uv instead:
-        pipx install shakerscan
-        uv tool install shakerscan
-      `shakerscan doctor` says whether your gateway requires the touch.
-    EOS
-  end
-
   test do
     system libexec/"bin/python", "-I", "-c",
            "from playwright.sync_api import sync_playwright; p = sync_playwright().start(); p.stop()"
     assert_match "usage: shakerscan record", shell_output("#{bin}/shakerscan record --help")
-    assert_match "shakerscan client 0.24.1", shell_output("#{bin}/shakerscan version")
+    assert_match "shakerscan client 0.24.2", shell_output("#{bin}/shakerscan version")
     assert_match "usage: shakerscan mcp", shell_output("#{bin}/shakerscan mcp --help")
   end
 end
