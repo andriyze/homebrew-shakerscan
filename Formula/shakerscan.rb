@@ -5,8 +5,8 @@ class Shakerscan < Formula
 
   desc "MCP adapter and Hunt CLI for a ShakerScan instance"
   homepage "https://shakerscan.com"
-  url "https://files.pythonhosted.org/packages/fe/49/32aeb6a9b3883f56afdf1c1fb99a1df97b13c94324edb83eedf2ec075d38/shakerscan-0.25.0.tar.gz"
-  sha256 "1da44a9422337dff36da138d1a5a35895d45ae4f1ace31b0a4f7eef00c2a4b7b"
+  url "https://files.pythonhosted.org/packages/55/81/6a9eeff9ff299474583ed2c4571c8b83d85aeb8d4fd8627858caee7f2786/shakerscan-0.25.1.tar.gz"
+  sha256 "048b1df8deca1de34315d120379c0064e9309a51e3f9916761a1dc8720e80be5"
   license "AGPL-3.0-only"
 
   depends_on "python@3.13"
@@ -81,7 +81,7 @@ class Shakerscan < Formula
     system libexec/"bin/python", "-I", "-c",
            "from playwright.sync_api import sync_playwright; p = sync_playwright().start(); p.stop()"
     assert_match "usage: shakerscan record", shell_output("#{bin}/shakerscan record --help")
-    assert_match "shakerscan client 0.25.0", shell_output("#{bin}/shakerscan version")
+    assert_match "shakerscan client 0.25.1", shell_output("#{bin}/shakerscan version")
     assert_match "usage: shakerscan mcp", shell_output("#{bin}/shakerscan mcp --help")
   end
 end
